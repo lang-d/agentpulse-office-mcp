@@ -14,6 +14,11 @@ Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `ope
 | `openapi_to_office` | Word spec (`.docx`) + 4-sheet Excel QA (`.xlsx`) + `.md` | OpenAPI 3.x (JSON/YAML), Swagger 2.0 & Postman v2.1 |
 | `activate_pro_license` | Quota status / Creem key check | Unlocks unlimited daily exports, slides, rows, endpoints & all themes |
 
+## Official MCP Registry & One-Click `.mcpb` Bundle
+
+- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.0.0` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
+- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.0.0.mcpb` (62 KB)](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.0.0/agentpulse-office-mcp-1.0.0.mcpb)
+
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / VS Code)
 
 Clone this repo (or grab the [v1.0.0 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
