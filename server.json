@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.lang-d/agentpulse-office-mcp",
+  "description": "Zero-dependency local MCP server for editable PPTX, safe XLSX, Word OMML DOCX & OpenAPI docs.",
+  "repository": {
+    "url": "https://github.com/lang-d/agentpulse-office-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0"
+}

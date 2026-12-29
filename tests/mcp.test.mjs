@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import readline from "node:readline";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const outDir = process.env.AP_TEST_OUT || path.join("E:\\Temp\\CodexTests", `mcp_test_${Date.now()}`);
+fs.mkdirSync(outDir, { recursive: true });
+
+// Isolate USERPROFILE / HOME so quota state file stays inside temp dir!
+const child = spawn(process.execPath, [path.join(ROOT, "index.js")], {
+  env: { ...process.env, USERPROFILE: outDir, HOME: outDir, AGENTPULSE_OUTPUT_DIR: outDir },
+  stdio: ["pipe", "pipe", "pipe"],
+});
+
+const rl = readline.createInterface({ input: child.stdout });
+const pending = new Map();
+let seq = 1;
+
+rl.on("line", (line) => {
+  const msg = JSON.parse(line);
+  const res = pending.get(msg.id);
+  if (res) {
+    pending.delete(msg.id);
+    res(msg);
+  }
+});
+
+function rpc(method, params) {
+  const id = seq++;
+  return new Promise((resolve) => {
+    pending.set(id, resolve);
+    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
+  });
+}
+
+try {
+  const init = await rpc("initialize", { protocolVersion: "2024-11-05", clientInfo: { name: "test", version: "1.0" }, capabilities: {} });
+  assert.equal(init.result.serverInfo.name, "agentpulse-office-mcp");
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+
+  const list = await rpc("tools/list", {});
+  const names = list.result.tools.map((t) => t.name).sort();
+  assert.deepEqual(names, ["activate_pro_license", "data_to_xlsx", "markdown_latex_to_docx", "markdown_to_pptx", "openapi_to_office"]);
+
+  const ppt = await rpc("tools/call", {
+    name: "markdown_to_pptx",
+    arguments: { markdown: "# Q4 Deck\nSubtitle\n\n---\n\n## KPIs\n- +48%: Growth\n- 18K: Users\n\nSpeaker Notes: Strong quarter.", output_path: "deck.pptx" },
+  });
+  const pptJson = JSON.parse(ppt.result.content[0].text);
+  assert.equal(pptJson.ok, true);
+  assert.ok(fs.statSync(pptJson.outputPath).size > 10000);
+
+  const xls = await rpc("tools/call", {
+    name: "data_to_xlsx",
+    arguments: { data: "SKU,OrderID,Price\n004819,123456789012345678,$49.90\n", output_path: "orders.xlsx" },
+  });
+  const xlsJson = JSON.parse(xls.result.content[0].text);
+  assert.equal(xlsJson.ok, true);
+  assert.ok(fs.statSync(xlsJson.outputPath).size > 3000);
+
+  const doc = await rpc("tools/call", {
+    name: "markdown_latex_to_docx",
+    arguments: { markdown: "# Math Notes\n\n$$\\int_0^\\infty e^{-x^2}dx = \\frac{\\sqrt{\\pi}}{2}$$\n", output_path: "math.docx" },
+  });
+  const docJson = JSON.parse(doc.result.content[0].text);
+  assert.equal(docJson.ok, true);
+  assert.ok(fs.statSync(docJson.outputPath).size > 4000);
+
+  const spec = await rpc("tools/call", {
+    name: "openapi_to_office",
+    arguments: {
+      spec: JSON.stringify({ openapi: "3.0.3", info: { title: "MCP Orders API", version: "1.0.0" }, paths: { "/orders": { get: { summary: "List", responses: { "200": { description: "OK" } } } } } }),
+      format: "both",
+      output_prefix: "spec_out",
+    },
+  });
+  const specJson = JSON.parse(spec.result.content[0].text);
+  assert.equal(specJson.ok, true);
+  assert.ok(fs.statSync(specJson.files.docx.path).size > 5000);
+  assert.ok(fs.statSync(specJson.files.xlsx.path).size > 5000);
+
+  const lic = await rpc("tools/call", { name: "activate_pro_license", arguments: {} });
+  const licJson = JSON.parse(lic.result.content[0].text);
+  assert.equal(licJson.isPro, false);
+  assert.equal(licJson.dailyFreeRemaining.pptx, 1);
+
+  console.log(`MCP_TEST_PASS tools=${names.length} pptx=${pptJson.bytes} xlsx=${xlsJson.bytes} docx=${docJson.bytes} spec_docx=${specJson.files.docx.bytes} spec_xlsx=${specJson.files.xlsx.bytes}`);
+} finally {
+  child.kill();
+}

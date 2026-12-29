@@ -1,0 +1,40 @@
+{
+  "name": "agentpulse-office-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency local MCP server that generates native editable PowerPoint (.pptx), safe multi-sheet Excel (.xlsx), Word (.docx) with editable OMML math equations, and OpenAPI/Swagger/Postman specs.",
+  "type": "module",
+  "main": "./index.js",
+  "bin": {
+    "agentpulse-office-mcp": "./index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pptx",
+    "powerpoint",
+    "xlsx",
+    "excel",
+    "docx",
+    "word",
+    "omml",
+    "latex",
+    "openapi",
+    "swagger",
+    "postman",
+    "zero-dependency",
+    "local-first"
+  ],
+  "homepage": "https://lang-d.github.io/agentpulse-suite/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lang-d/agentpulse-office-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lang-d/agentpulse-office-mcp/issues"
+  },
+  "author": "AgentPulse Studio (lang-d)",
+  "license": "SEE LICENSE IN README.md"
+}

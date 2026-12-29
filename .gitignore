@@ -1,0 +1,3 @@
+node_modules/
+*.log
+.agentpulse-mcp-state.json

@@ -1,0 +1,58 @@
+# AgentPulse Office MCP (`zero-dependency`)
+
+**Let Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot generate native editable PowerPoint (`.pptx`), safe Excel (`.xlsx`), Word (`.docx`) with editable OMML math equations, and OpenAPI/Swagger/Postman docs — 100% locally with ZERO Python, ZERO Docker, ZERO Office, and ZERO `npm install`.**
+
+Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `openpyxl`, `LibreOffice`, or Docker containers, `agentpulse-office-mcp` runs anywhere **Node.js `>=18`** is installed using pure JavaScript OOXML generators (~160 KB total).
+
+## 5 Included Tools
+
+| Tool | What It Generates | Key Guarantee |
+| :--- | :--- | :--- |
+| `markdown_to_pptx` | Editable 16:9 PowerPoint (`.pptx`) | Native KPI cards, `<a:tbl>` tables, dark code blocks, speaker notes & 4 themes |
+| `data_to_xlsx` | Multi-sheet Excel (`.xlsx`) | Protects leading-zero SKUs (`004819`) & 18-digit IDs (`123456789012345678`) as text |
+| `markdown_latex_to_docx` | Word (`.docx`) | Double-click editable OMML equations (`<m:oMath>`), never blurry PNG images |
+| `openapi_to_office` | Word spec (`.docx`) + 4-sheet Excel QA (`.xlsx`) + `.md` | OpenAPI 3.x (JSON/YAML), Swagger 2.0 & Postman v2.1 |
+| `activate_pro_license` | Quota status / Creem key check | Unlocks unlimited daily exports, slides, rows, endpoints & all themes |
+
+## Quick Setup (Claude Desktop / Cursor / Windsurf / VS Code)
+
+Clone this repo (or grab the [v1.0.0 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
+
+```json
+{
+  "mcpServers": {
+    "agentpulse-office": {
+      "command": "node",
+      "args": ["/absolute/path/to/agentpulse-office-mcp/index.js"],
+      "env": {
+        "AGENTPULSE_OUTPUT_DIR": "/path/to/output-folder"
+      }
+    }
+  }
+}
+```
+
+Optional: add `"AGENTPULSE_LICENSE_KEY": "YOUR-CREEM-KEY"` to `env` to unlock unlimited Pro exports automatically across sessions.
+
+## Free Tier & Lifetime Pro Pricing
+
+- **Free Daily Tier (no login, no key)**: unlimited `openapi_to_office` Markdown + daily native `.pptx` (2/day, max 8 slides), `.xlsx` (3/day, max 100 rows/sheet), `.docx` (2/day), and OpenAPI Office packs (2/day, max 8 endpoints).
+- **All-Access Pro Lifetime Bundle (`$24.90` one-time, save 34%)**: one Creem license key unlocks unlimited exports across this **MCP server**, the [Portable Offline HTML Suite](https://lang-d.github.io/agentpulse-suite/), all 4 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
+
+## Glama & MCP Inspector
+
+We maintain compatibility with [Glama MCP Servers](https://glama.ai/mcp/servers) (including `glama.json` and a root `Dockerfile`) so you can browse tool schemas and test the server using [MCP Inspector](https://glama.ai/mcp/inspector) once indexed.
+
+## Companion Tools
+
+- **Portable Single-File Offline HTML Suite + CLI**: https://lang-d.github.io/agentpulse-suite/
+- **SlideSnap Web**: https://slidesnap.doushahelp.win/ · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.slidesnap-pptx
+- **TableSnap Web**: https://tablesnap.doushahelp.win/ · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx
+- **Chat2Office Web**: https://chat2office.doushahelp.win/ · **Edge**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco
+- **SpecSnap Web**: https://lang-d.github.io/specsnap/
+
+## License & Privacy
+
+Documents are compiled strictly locally inside Node.js memory and written only to the path you specify. Zero external uploads. The only outbound network request happens if you explicitly pass a license key to `activate_pro_license` (or set `AGENTPULSE_LICENSE_KEY`), which performs a one-time keyless activation check against `api.creem.io/v1/client/licenses/activate`.
+
+Copyright © 2026 AgentPulse Studio (`lang-d`). Free daily use permitted; commercial redistribution without permission prohibited.
