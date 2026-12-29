@@ -1,4 +1,6 @@
 # AgentPulse Office MCP (`zero-dependency`)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
+
 
 **Let Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot generate native editable PowerPoint (`.pptx`), safe Excel (`.xlsx`), Word (`.docx`) with editable OMML math equations, and OpenAPI/Swagger/Postman docs — 100% locally with ZERO Python, ZERO Docker, ZERO Office, and ZERO `npm install`.**
 
