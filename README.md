@@ -51,9 +51,9 @@ We maintain compatibility with [Glama MCP Servers](https://glama.ai/mcp/servers)
 ## Companion Tools
 
 - **Portable Single-File Offline HTML Suite + CLI**: https://lang-d.github.io/agentpulse-suite/
-- **SlideSnap Web**: https://slidesnap.doushahelp.win/ · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.slidesnap-pptx
-- **TableSnap Web**: https://tablesnap.doushahelp.win/ · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx
-- **Chat2Office Web**: https://chat2office.doushahelp.win/ · **Edge**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco
+- **SlideSnap Web**: https://slidesnap.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/ebnaglgofhehjlhjbkelanbhbnkljkjp · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.slidesnap-pptx
+- **TableSnap Web**: https://tablesnap.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/mgcbgaiglliaoaccajflippglcknllco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx
+- **Chat2Office Web**: https://chat2office.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx
 - **SpecSnap Web**: https://lang-d.github.io/specsnap/
 
 ## License & Privacy
