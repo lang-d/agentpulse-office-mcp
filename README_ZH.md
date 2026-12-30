@@ -1,6 +1,6 @@
 # AgentPulse Office MCP（零依赖本地 Office 文档 MCP 服务器）
 
-[English README](./README.md) · [官方 MCP Registry (`v1.2.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem 公开店面](https://www.creem.io/stores/chat2office)
+[English README](./README.md) · [官方 MCP Registry (`v1.2.1`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem 公开店面](https://www.creem.io/stores/chat2office)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
@@ -24,8 +24,8 @@
 
 ## 一键安装包与快速接入
 
-- **Claude Desktop 一键扩展包（`.mcpb`）**：[下载 `agentpulse-office-mcp-1.2.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.0/agentpulse-office-mcp-1.2.0.mcpb)
-- **源码压缩包**：[下载 `v1.2.0` Release](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)
+- **Claude Desktop 一键扩展包（`.mcpb`）**：[下载 `agentpulse-office-mcp-1.2.1.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.1/agentpulse-office-mcp-1.2.1.mcpb)
+- **源码压缩包**：[下载 `v1.2.1` Release](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)
 
 在 Claude Desktop / Cursor / Windsurf / VS Code 的 MCP 配置中加入：
 

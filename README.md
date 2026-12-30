@@ -1,5 +1,5 @@
 # AgentPulse Office MCP (`zero-dependency`)
-[中文文档](./README_ZH.md) · [Official MCP Registry (`v1.2.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
+[中文文档](./README_ZH.md) · [Official MCP Registry (`v1.2.1`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
@@ -24,12 +24,12 @@ Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `ope
 
 ## Official MCP Registry & One-Click `.mcpb` Bundle
 
-- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.2.0` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
-- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.2.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.0/agentpulse-office-mcp-1.2.0.mcpb)
+- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.2.1` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
+- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.2.1.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.1/agentpulse-office-mcp-1.2.1.mcpb)
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / VS Code)
 
-Clone this repo (or grab the [v1.2.0 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
+Clone this repo (or grab the [v1.2.1 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
 
 ```json
 {

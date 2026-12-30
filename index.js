@@ -31,7 +31,7 @@ import { parseSchema, schemaToSheets, schemaToMarkdown, schemaToDocxConversation
 import { parseTypes, typesToSheets, typesToMarkdown, typesToDocxConversation, typesToMermaidClass } from "./lib/typeParser.js";
 
 const SERVER_NAME = "agentpulse-office-mcp";
-const SERVER_VERSION = "1.2.0";
+const SERVER_VERSION = "1.2.1";
 const BUNDLE_URL = "https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk";
 const ACTIVATE_URL = "https://api.creem.io/v1/client/licenses/activate";
 const STATE_PATH = path.join(os.homedir(), ".agentpulse-mcp-state.json");
