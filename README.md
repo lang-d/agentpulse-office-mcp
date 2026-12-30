@@ -1,4 +1,6 @@
 # AgentPulse Office MCP (`zero-dependency`)
+[中文文档](./README_ZH.md) · [Official MCP Registry (`v1.1.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
+
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
 
