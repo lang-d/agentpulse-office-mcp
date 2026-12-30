@@ -44,7 +44,7 @@ try {
 
   const list = await rpc("tools/list", {});
   const names = list.result.tools.map((t) => t.name).sort();
-  assert.deepEqual(names, ["activate_pro_license", "data_to_xlsx", "markdown_latex_to_docx", "markdown_to_pptx", "openapi_to_office"]);
+  assert.deepEqual(names, ["activate_pro_license", "data_to_xlsx", "markdown_latex_to_docx", "markdown_to_pptx", "openapi_to_office", "schema_to_office"]);
 
   const ppt = await rpc("tools/call", {
     name: "markdown_to_pptx",
@@ -83,12 +83,58 @@ try {
   assert.ok(fs.statSync(specJson.files.docx.path).size > 5000);
   assert.ok(fs.statSync(specJson.files.xlsx.path).size > 5000);
 
+  const sqlSample = `
+    CREATE TABLE users (
+      id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT 'User ID',
+      sku VARCHAR(16) NOT NULL DEFAULT '004819' COMMENT 'Account code',
+      email VARCHAR(120) UNIQUE NOT NULL COMMENT 'Login email'
+    ) ENGINE=InnoDB COMMENT='Core users';
+    CREATE TABLE orders (
+      id BIGINT PRIMARY KEY AUTO_INCREMENT,
+      user_id BIGINT NOT NULL COMMENT 'Owner user',
+      amount DECIMAL(10,2) DEFAULT 0.00,
+      FOREIGN KEY (user_id) REFERENCES users(id)
+    ) ENGINE=InnoDB COMMENT='Customer orders';
+  `;
+  const sch = await rpc("tools/call", {
+    name: "schema_to_office",
+    arguments: { schema: sqlSample, format: "both", output_prefix: "schema_out" },
+  });
+  const schJson = JSON.parse(sch.result.content[0].text);
+  assert.equal(schJson.ok, true);
+  assert.equal(schJson.totalTables, 2);
+  assert.equal(schJson.totalForeignKeys, 1);
+  assert.ok(schJson.mermaidEr.includes("users ||--o{ orders"));
+  assert.ok(fs.statSync(schJson.files.docx.path).size > 5000);
+  assert.ok(fs.statSync(schJson.files.xlsx.path).size > 5000);
+  assert.deepEqual(schJson.files.xlsx.sheets, ["Tables", "Columns", "Indexes", "ForeignKeys"]);
+
+  const prismaSample = [
+    "model User {",
+    "  id Int @id @default(autoincrement())",
+    "  email String @unique",
+    "  posts Post[]",
+    "}",
+    "model Post {",
+    "  id Int @id @default(autoincrement())",
+    "  authorId Int",
+    "  author User @relation(fields: [authorId], references: [id])",
+    "}",
+  ].join("\n");
+  const schMermaid = await rpc("tools/call", {
+    name: "schema_to_office",
+    arguments: { schema: prismaSample, format: "mermaid" },
+  });
+  assert.ok(schMermaid.result.content[0].text.includes("erDiagram"));
+  assert.ok(schMermaid.result.content[0].text.includes("User ||--o{ Post"));
+
   const lic = await rpc("tools/call", { name: "activate_pro_license", arguments: {} });
   const licJson = JSON.parse(lic.result.content[0].text);
   assert.equal(licJson.isPro, false);
   assert.equal(licJson.dailyFreeRemaining.pptx, 1);
+  assert.equal(licJson.dailyFreeRemaining.schema, 1);
 
-  console.log(`MCP_TEST_PASS tools=${names.length} pptx=${pptJson.bytes} xlsx=${xlsJson.bytes} docx=${docJson.bytes} spec_docx=${specJson.files.docx.bytes} spec_xlsx=${specJson.files.xlsx.bytes}`);
+  console.log(`MCP_TEST_PASS tools=${names.length} pptx=${pptJson.bytes} xlsx=${xlsJson.bytes} docx=${docJson.bytes} spec_docx=${specJson.files.docx.bytes} spec_xlsx=${specJson.files.xlsx.bytes} schema_docx=${schJson.files.docx.bytes} schema_xlsx=${schJson.files.xlsx.bytes}`);
 } finally {
   child.kill();
 }

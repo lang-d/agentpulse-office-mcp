@@ -2,11 +2,11 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
 
-**Let Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot generate native editable PowerPoint (`.pptx`), safe Excel (`.xlsx`), Word (`.docx`) with editable OMML math equations, and OpenAPI/Swagger/Postman docs — 100% locally with ZERO Python, ZERO Docker, ZERO Office, and ZERO `npm install`.**
+**Let Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot generate native editable PowerPoint (`.pptx`), safe Excel (`.xlsx`), Word (`.docx`) with editable OMML math equations, OpenAPI/Swagger/Postman docs, and SQL DDL / Prisma / DBML Data Dictionaries + Mermaid ER — 100% locally with ZERO Python, ZERO Docker, ZERO Office, and ZERO `npm install`.**
 
-Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `openpyxl`, `LibreOffice`, or Docker containers, `agentpulse-office-mcp` runs anywhere **Node.js `>=18`** is installed using pure JavaScript OOXML generators (~160 KB total).
+Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `openpyxl`, `LibreOffice`, or Docker containers, `agentpulse-office-mcp` runs anywhere **Node.js `>=18`** is installed using pure JavaScript OOXML generators (~180 KB total).
 
-## 5 Included Tools
+## 6 Included Tools
 
 | Tool | What It Generates | Key Guarantee |
 | :--- | :--- | :--- |
@@ -14,16 +14,17 @@ Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `ope
 | `data_to_xlsx` | Multi-sheet Excel (`.xlsx`) | Protects leading-zero SKUs (`004819`) & 18-digit IDs (`123456789012345678`) as text |
 | `markdown_latex_to_docx` | Word (`.docx`) | Double-click editable OMML equations (`<m:oMath>`), never blurry PNG images |
 | `openapi_to_office` | Word spec (`.docx`) + 4-sheet Excel QA (`.xlsx`) + `.md` | OpenAPI 3.x (JSON/YAML), Swagger 2.0 & Postman v2.1 |
-| `activate_pro_license` | Quota status / Creem key check | Unlocks unlimited daily exports, slides, rows, endpoints & all themes |
+| `schema_to_office` | Word Data Dictionary (`.docx`) + 4-sheet Excel (`.xlsx`) + `.md` + Mermaid `erDiagram` | MySQL, PostgreSQL, SQLite DDL, Prisma `schema.prisma` & DBML |
+| `activate_pro_license` | Quota status / Creem key check | Unlocks unlimited daily exports, slides, rows, endpoints, tables & all themes |
 
 ## Official MCP Registry & One-Click `.mcpb` Bundle
 
-- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.0.0` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
-- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.0.0.mcpb` (62 KB)](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.0.0/agentpulse-office-mcp-1.0.0.mcpb)
+- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.1.0` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
+- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.1.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.1.0/agentpulse-office-mcp-1.1.0.mcpb)
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / VS Code)
 
-Clone this repo (or grab the [v1.0.0 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
+Clone this repo (or grab the [v1.1.0 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
 
 ```json
 {
@@ -43,8 +44,8 @@ Optional: add `"AGENTPULSE_LICENSE_KEY": "YOUR-CREEM-KEY"` to `env` to unlock un
 
 ## Free Tier & Lifetime Pro Pricing
 
-- **Free Daily Tier (no login, no key)**: unlimited `openapi_to_office` Markdown + daily native `.pptx` (2/day, max 8 slides), `.xlsx` (3/day, max 100 rows/sheet), `.docx` (2/day), and OpenAPI Office packs (2/day, max 8 endpoints).
-- **All-Access Pro Lifetime Bundle (`$24.90` one-time, save 34%)**: one Creem license key unlocks unlimited exports across this **MCP server**, the [Portable Offline HTML Suite](https://lang-d.github.io/agentpulse-suite/), all 4 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
+- **Free Daily Tier (no login, no key)**: unlimited `openapi_to_office` Markdown, `schema_to_office` Markdown & Mermaid ER + daily native `.pptx` (2/day, max 8 slides), `.xlsx` (3/day, max 100 rows/sheet), `.docx` (2/day), OpenAPI Office packs (2/day, max 8 endpoints), and Database Data Dictionaries (2/day, max 6 tables).
+- **All-Access Pro Lifetime Bundle (`$24.90` one-time, save 34% vs. 3 singles — SpecSnap & SchemaSnap included)**: one Creem license key unlocks unlimited exports across this **MCP server**, the [Portable Offline HTML Suite](https://lang-d.github.io/agentpulse-suite/), all 5 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
 
 ## Glama & MCP Inspector
 
@@ -57,6 +58,7 @@ We maintain compatibility with [Glama MCP Servers](https://glama.ai/mcp/servers)
 - **TableSnap Web**: https://tablesnap.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/mgcbgaiglliaoaccajflippglcknllco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx
 - **Chat2Office Web**: https://chat2office.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx
 - **SpecSnap Web**: https://lang-d.github.io/specsnap/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh · **VS Code (Live)**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api
+- **SchemaSnap Web**: https://lang-d.github.io/schemasnap/ · **Release (v1.0.0 `.vsix` / `.zip`)**: https://github.com/lang-d/schemasnap/releases/tag/v1.0.0 · Firefox AMO in review
 
 ## License & Privacy
 

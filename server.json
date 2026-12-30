@@ -1,21 +1,21 @@
 {
-    "version":  "1.0.0",
-    "name":  "io.github.lang-d/agentpulse-office-mcp",
-    "repository":  {
-                       "url":  "https://github.com/lang-d/agentpulse-office-mcp",
-                       "source":  "github"
-                   },
-    "description":  "Zero-dependency local MCP server for editable PPTX, safe XLSX, Word OMML DOCX \u0026 OpenAPI docs.",
-    "packages":  [
-                     {
-                         "transport":  {
-                                           "type":  "stdio"
-                                       },
-                         "registryType":  "mcpb",
-                         "identifier":  "https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.0.0/agentpulse-office-mcp-1.0.0.mcpb",
-                         "fileSha256":  "a6f97e00c19b6e791a32b17d256510093ddf22643efdfe33693dbd6bdc129910"
-                     }
-                 ],
-    "title":  "AgentPulse Office MCP",
-    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lang-d/agentpulse-office-mcp",
+  "title": "AgentPulse Office MCP",
+  "description": "Zero-dependency local MCP server for editable PPTX, safe XLSX, Word OMML, OpenAPI & SQL/Prisma DB docs.",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/lang-d/agentpulse-office-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.1.0/agentpulse-office-mcp-1.1.0.mcpb",
+      "fileSha256": "8227e19230533dde157531d7ead23d867c8227c682e2b26754257c12cfe8aa4e",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }

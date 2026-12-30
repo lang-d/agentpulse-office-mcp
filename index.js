@@ -8,7 +8,8 @@
  *   2. data_to_xlsx           -> Safe multi-sheet Excel (.xlsx) preserving leading zeros & 18-digit IDs
  *   3. markdown_latex_to_docx -> Word (.docx) with double-click editable OMML equations
  *   4. openapi_to_office      -> OpenAPI/Swagger/Postman -> Word (.docx) + 4-sheet Excel (.xlsx) + Markdown
- *   5. activate_pro_license   -> One-time keyless Creem license activation ($24.90 All-Access Bundle)
+ *   5. schema_to_office       -> SQL DDL/Prisma/DBML -> Word Data Dictionary (.docx) + 4-sheet Excel (.xlsx) + Mermaid ER
+ *   6. activate_pro_license   -> One-time keyless Creem license activation ($24.90 All-Access Bundle)
  *
  * Optional env vars:
  *   AGENTPULSE_LICENSE_KEY  - Creem All-Access Pro license key (unlocks unlimited daily exports & Pro themes)
@@ -25,28 +26,29 @@ import { buildXlsxBytes } from "./lib/xlsxBuilder.js";
 import { parseMarkdownToBlocks } from "./lib/parsers.js";
 import { buildDocxBytes } from "./lib/docxBuilder.js";
 import { parseApiSpec, specToSheets, specToMarkdown, specToDocxConversation } from "./lib/apiSpecParser.js";
+import { parseSchema, schemaToSheets, schemaToMarkdown, schemaToDocxConversation, schemaToMermaidEr } from "./lib/schemaParser.js";
 
 const SERVER_NAME = "agentpulse-office-mcp";
-const SERVER_VERSION = "1.0.0";
+const SERVER_VERSION = "1.1.0";
 const BUNDLE_URL = "https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk";
 const ACTIVATE_URL = "https://api.creem.io/v1/client/licenses/activate";
 const STATE_PATH = path.join(os.homedir(), ".agentpulse-mcp-state.json");
 
-const FREE_DAILY_LIMITS = { pptx: 2, xlsx: 3, docx: 2, spec: 2 };
-const FREE_CAPS = { slidesMax: 8, rowsMax: 100, endpointsMax: 8 };
+const FREE_DAILY_LIMITS = { pptx: 2, xlsx: 3, docx: 2, spec: 2, schema: 2 };
+const FREE_CAPS = { slidesMax: 8, rowsMax: 100, endpointsMax: 8, tablesMax: 6 };
 
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
 }
 
 function loadState() {
-  const fresh = { isPro: false, licenseKey: "", date: todayKey(), used: { pptx: 0, xlsx: 0, docx: 0, spec: 0 } };
+  const fresh = { isPro: false, licenseKey: "", date: todayKey(), used: { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 } };
   try {
     if (!fs.existsSync(STATE_PATH)) return fresh;
     const raw = JSON.parse(fs.readFileSync(STATE_PATH, "utf8"));
     if (raw.date !== todayKey()) {
       raw.date = todayKey();
-      raw.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0 };
+      raw.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 };
     }
     return { ...fresh, ...raw, used: { ...fresh.used, ...(raw.used || {}) } };
   } catch {
@@ -105,7 +107,7 @@ function checkQuota(tool) {
   if (state.isPro) return { allowed: true, remaining: Infinity };
   if (state.date !== todayKey()) {
     state.date = todayKey();
-    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0 };
+    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 };
   }
   const remaining = Math.max(0, FREE_DAILY_LIMITS[tool] - Number(state.used[tool] || 0));
   return { allowed: remaining > 0, remaining };
@@ -115,7 +117,7 @@ function recordUsage(tool) {
   if (state.isPro) return;
   if (state.date !== todayKey()) {
     state.date = todayKey();
-    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0 };
+    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 };
   }
   state.used[tool] = Number(state.used[tool] || 0) + 1;
   saveState(state);
@@ -195,6 +197,21 @@ const TOOLS = [
       properties: {
         spec: { type: "string", description: "OpenAPI 3.x JSON/YAML, Swagger 2.0 JSON/YAML, or Postman Collection v2.1 JSON." },
         format: { type: "string", enum: ["both", "docx", "xlsx", "markdown"], description: "Output format (default both = .docx + .xlsx)." },
+        output_prefix: { type: "string", description: "Optional path prefix without extension (produces <prefix>.docx / <prefix>.xlsx)." },
+        return_base64: { type: "boolean", description: "Set true to include base64 bytes for generated binary files." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "schema_to_office",
+    description: "Convert SQL DDL (MySQL, PostgreSQL, SQLite), Prisma schema.prisma, or DBML into a client-ready Word Data Dictionary (.docx), a 4-sheet Excel Data Dictionary (.xlsx: Tables, Columns, Indexes, ForeignKeys), Markdown, or Mermaid erDiagram (Markdown/Mermaid unlimited free). Free tier: 2 Office exports/day (max 6 tables).",
+    inputSchema: {
+      type: "object",
+      required: ["schema"],
+      properties: {
+        schema: { type: "string", description: "SQL DDL (CREATE TABLE...), Prisma schema.prisma, or DBML Table definitions." },
+        format: { type: "string", enum: ["both", "docx", "xlsx", "markdown", "mermaid"], description: "Output format (default both = .docx + .xlsx)." },
         output_prefix: { type: "string", description: "Optional path prefix without extension (produces <prefix>.docx / <prefix>.xlsx)." },
         return_base64: { type: "boolean", description: "Set true to include base64 bytes for generated binary files." },
       },
@@ -328,6 +345,43 @@ async function handleToolCall(name, args = {}) {
       out.files.xlsx = { path: xlsxPath, bytes: xlsxBytes.length, sheets: sheets.map((s) => s.name), ...(args.return_base64 ? { base64: Buffer.from(xlsxBytes).toString("base64") } : {}) };
     }
     recordUsage("spec");
+    return okText(out);
+  }
+
+  if (name === "schema_to_office") {
+    const schema = parseSchema(String(args.schema || ""));
+    const fmt = args.format || "both";
+    if (fmt === "markdown") return okText(schemaToMarkdown(schema));
+    if (fmt === "mermaid") return okText(schemaToMermaidEr(schema));
+    const q = checkQuota("schema");
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.schema} SchemaSnap exports/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    const cap = state.isPro ? Infinity : FREE_CAPS.tablesMax;
+    const prefix = resolveOutputPath(args.output_prefix, `${safeName(schema.title, "data_dictionary")}`);
+    const out = {
+      ok: true,
+      format: schema.format,
+      title: schema.title,
+      totalTables: schema.tables.length,
+      totalForeignKeys: schema.foreignKeys.length,
+      truncatedToFreeCap: !state.isPro && schema.tables.length > FREE_CAPS.tablesMax,
+      mermaidEr: schemaToMermaidEr(schema, { maxTables: cap }),
+      files: {},
+    };
+    if (fmt === "both" || fmt === "docx") {
+      const conv = schemaToDocxConversation(schema, parseMarkdownToBlocks, { maxTables: cap });
+      const docxBytes = buildDocxBytes(conv, { template: "academic", includePrompts: false });
+      const docxPath = `${prefix}.docx`;
+      fs.writeFileSync(docxPath, docxBytes);
+      out.files.docx = { path: docxPath, bytes: docxBytes.length, ...(args.return_base64 ? { base64: Buffer.from(docxBytes).toString("base64") } : {}) };
+    }
+    if (fmt === "both" || fmt === "xlsx") {
+      const sheets = schemaToSheets(schema, { maxTables: cap });
+      const xlsxBytes = buildXlsxBytes(sheets, { preserveLeadingZeros: true, parseNumbers: true, freezeHeader: true });
+      const xlsxPath = `${prefix}.xlsx`;
+      fs.writeFileSync(xlsxPath, xlsxBytes);
+      out.files.xlsx = { path: xlsxPath, bytes: xlsxBytes.length, sheets: sheets.map((s) => s.name), ...(args.return_base64 ? { base64: Buffer.from(xlsxBytes).toString("base64") } : {}) };
+    }
+    recordUsage("schema");
     return okText(out);
   }
 

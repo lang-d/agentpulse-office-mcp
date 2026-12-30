@@ -1,7 +1,7 @@
 {
   "name": "agentpulse-office-mcp",
-  "version": "1.0.0",
-  "description": "Zero-dependency local MCP server that generates native editable PowerPoint (.pptx), safe multi-sheet Excel (.xlsx), Word (.docx) with editable OMML math equations, and OpenAPI/Swagger/Postman specs.",
+  "version": "1.1.0",
+  "description": "Zero-dependency local MCP server that generates native editable PowerPoint (.pptx), safe multi-sheet Excel (.xlsx), Word (.docx) with editable OMML math equations, OpenAPI/Swagger/Postman docs, and SQL DDL/Prisma/DBML data dictionaries + Mermaid ER.",
   "type": "module",
   "main": "./index.js",
   "bin": {
@@ -24,6 +24,11 @@
     "openapi",
     "swagger",
     "postman",
+    "sql",
+    "prisma",
+    "dbml",
+    "data-dictionary",
+    "er-diagram",
     "zero-dependency",
     "local-first"
   ],
