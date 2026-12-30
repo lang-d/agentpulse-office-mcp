@@ -3,6 +3,8 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
+> **Free daily tier included (no login, no API key).** Need unlimited slides, rows, tables, types & all 4 themes? **[All-Access Lifetime Pro Bundle — $24.90 one-time](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** (Cards · Apple Pay · Alipay · 14-day refund · unlocks MCP + 6-in-1 Offline HTML Suite + all browser/VS Code extensions).
+
 
 **Let Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot generate native editable PowerPoint (`.pptx`), safe Excel (`.xlsx`), Word (`.docx`) with editable OMML math equations, OpenAPI/Swagger/Postman docs, SQL DDL / Prisma / DBML Data Dictionaries + Mermaid ER, and JSON Schema / TypeScript / Zod Field Specs + Mermaid `classDiagram` — 100% locally with ZERO Python, ZERO Docker, ZERO Office, and ZERO `npm install`.**
 
@@ -47,7 +49,7 @@ Optional: add `"AGENTPULSE_LICENSE_KEY": "YOUR-CREEM-KEY"` to `env` to unlock un
 
 ## Free Tier & Lifetime Pro Pricing
 
-- **Free Daily Tier (no login, no key)**: unlimited `openapi_to_office` Markdown, `schema_to_office` Markdown & Mermaid ER, `types_to_office` Markdown & Mermaid `classDiagram` + daily native `.pptx` (2/day, max 8 slides), `.xlsx` (3/day, max 100 rows/sheet), `.docx` (2/day), OpenAPI Office packs (2/day, max 8 endpoints), Database Data Dictionaries (2/day, max 6 tables), and Type Spec packs (2/day, max 6 types).
+- **Free Daily Tier (no login, no key)**: unlimited `openapi_to_office` Markdown, `schema_to_office` Markdown & Mermaid ER, `types_to_office` Markdown & Mermaid `classDiagram` + daily native `.pptx` (2/day, max 8 slides), `.xlsx` (3/day, max 100 rows/sheet), `.docx` (2/day), OpenAPI Office packs (2/day, max 8 endpoints), Database Data Dictionaries (2/day, max 6 tables), and Type Spec packs (2/day, max 8 types).
 - **All-Access Pro Lifetime Bundle (`$24.90` one-time, save 34% vs. 3 singles — SpecSnap, SchemaSnap & TypeSnap included)**: one Creem license key unlocks unlimited exports across this **7-tool MCP server**, the [6-in-1 Portable Offline HTML Suite v1.2.0](https://lang-d.github.io/agentpulse-suite/), all 7 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
 
 ## Glama & MCP Inspector
@@ -61,8 +63,8 @@ We maintain compatibility with [Glama MCP Servers](https://glama.ai/mcp/servers)
 - **TableSnap Web**: https://tablesnap.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/mgcbgaiglliaoaccajflippglcknllco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx
 - **Chat2Office Web**: https://chat2office.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx
 - **SpecSnap Web**: https://lang-d.github.io/specsnap/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh · **VS Code (Live)**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api
-- **SchemaSnap Web**: https://lang-d.github.io/schemasnap/ · **Release (v1.0.0 `.vsix` / `.zip`)**: https://github.com/lang-d/schemasnap/releases/tag/v1.0.0 · Edge & Firefox AMO in review
-- **TypeSnap Web**: https://lang-d.github.io/typesnap/ · **Repo**: https://github.com/lang-d/typesnap (JSON Schema / TypeScript / Zod → Word/Excel/Mermaid `classDiagram`)
+- **SchemaSnap Web**: https://lang-d.github.io/schemasnap/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/lhghldagbiokkcllepdnbmpihjdghldf · Firefox AMO in review · **Release (v1.0.0 `.vsix` / `.zip`)**: https://github.com/lang-d/schemasnap/releases/tag/v1.0.0
+- **TypeSnap Web**: https://lang-d.github.io/typesnap/ · **Repo**: https://github.com/lang-d/typesnap (JSON Schema / TypeScript / Zod → Word/Excel/Mermaid `classDiagram`) · Edge & Firefox AMO in review
 
 ## License & Privacy
 

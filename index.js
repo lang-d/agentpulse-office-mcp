@@ -125,6 +125,18 @@ function recordUsage(tool) {
   saveState(state);
 }
 
+function freeMeta(tool, truncated, capDetail) {
+  if (state.isPro) return {};
+  const rem = checkQuota(tool).remaining;
+  const meta = { remainingFreeToday: rem };
+  if (truncated) {
+    meta.upgradeNotice = `Output truncated to free-tier limit (${capDetail}). Unlock unlimited exports, full length, and all themes with a one-time Lifetime Pro key ($24.90): ${BUNDLE_URL}`;
+  } else if (rem === 0) {
+    meta.upgradeNotice = `Daily free quota for this tool is now 0 remaining today. Unlock unlimited lifetime exports ($24.90 one-time): ${BUNDLE_URL}`;
+  }
+  return meta;
+}
+
 function resolveOutputPath(requested, fallbackName) {
   const baseDir = process.env.AGENTPULSE_OUTPUT_DIR
     ? path.resolve(process.env.AGENTPULSE_OUTPUT_DIR)
@@ -283,7 +295,7 @@ async function handleToolCall(name, args = {}) {
     const filePath = resolveOutputPath(args.output_path, `${safeName(outDeck.title, "slidesnap_deck")}.pptx`);
     fs.writeFileSync(filePath, bytes);
     recordUsage("pptx");
-    const result = { ok: true, outputPath: filePath, bytes: bytes.length, slides: outDeck.slides.length, theme: themeId, truncatedToFreeCap: truncated };
+    const result = { ok: true, outputPath: filePath, bytes: bytes.length, slides: outDeck.slides.length, theme: themeId, truncatedToFreeCap: truncated, ...freeMeta("pptx", truncated, `max ${FREE_CAPS.slidesMax} slides, navy theme`) };
     if (args.return_base64) result.base64 = Buffer.from(bytes).toString("base64");
     return okText(result);
   }
@@ -315,6 +327,7 @@ async function handleToolCall(name, args = {}) {
       bytes: bytes.length,
       sheets: outSheets.map((s) => ({ name: s.name, rows: Math.max(0, s.rows.length - 1) })),
       truncatedToFreeCap: truncated,
+      ...freeMeta("xlsx", truncated, `max ${FREE_CAPS.rowsMax} rows/sheet`),
     };
     if (args.return_base64) result.base64 = Buffer.from(bytes).toString("base64");
     return okText(result);
@@ -331,7 +344,7 @@ async function handleToolCall(name, args = {}) {
     const filePath = resolveOutputPath(args.output_path, `${safeName(title, "chat2office_doc")}.docx`);
     fs.writeFileSync(filePath, bytes);
     recordUsage("docx");
-    const result = { ok: true, outputPath: filePath, bytes: bytes.length, template, ommlEnabled: true };
+    const result = { ok: true, outputPath: filePath, bytes: bytes.length, template, ommlEnabled: true, ...freeMeta("docx", false, "academic template") };
     if (args.return_base64) result.base64 = Buffer.from(bytes).toString("base64");
     return okText(result);
   }
@@ -362,6 +375,7 @@ async function handleToolCall(name, args = {}) {
       out.files.xlsx = { path: xlsxPath, bytes: xlsxBytes.length, sheets: sheets.map((s) => s.name), ...(args.return_base64 ? { base64: Buffer.from(xlsxBytes).toString("base64") } : {}) };
     }
     recordUsage("spec");
+    Object.assign(out, freeMeta("spec", out.truncatedToFreeCap, `max ${FREE_CAPS.endpointsMax} endpoints`));
     return okText(out);
   }
 
@@ -399,6 +413,7 @@ async function handleToolCall(name, args = {}) {
       out.files.xlsx = { path: xlsxPath, bytes: xlsxBytes.length, sheets: sheets.map((s) => s.name), ...(args.return_base64 ? { base64: Buffer.from(xlsxBytes).toString("base64") } : {}) };
     }
     recordUsage("schema");
+    Object.assign(out, freeMeta("schema", out.truncatedToFreeCap, `max ${FREE_CAPS.tablesMax} tables`));
     return okText(out);
   }
 
@@ -436,6 +451,7 @@ async function handleToolCall(name, args = {}) {
       out.files.xlsx = { path: xlsxPath, bytes: xlsxBytes.length, sheets: sheets.map((s) => s.name), ...(args.return_base64 ? { base64: Buffer.from(xlsxBytes).toString("base64") } : {}) };
     }
     recordUsage("types");
+    Object.assign(out, freeMeta("types", out.truncatedToFreeCap, `max ${FREE_CAPS.typesMax} types`));
     return okText(out);
   }
 

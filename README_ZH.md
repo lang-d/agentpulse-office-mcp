@@ -4,6 +4,8 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
+> **内置每日免费额度（免登录、免 API Key）。** 需要不限页数/行数/表数/类型数与全部 4 套主题？**[全家桶终身买断 — $24.90 一次付清](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**（无月付 · 支持国际卡 / Apple Pay / 支付宝 · 14 天退款 · 一码解锁 MCP + 六合一离线 HTML 套件 + 全部浏览器/VS Code 插件）。
+
 **让 Claude Desktop、Cursor、Windsurf、Cline 与 VS Code Copilot 直接在本地生成原生可编辑的 PowerPoint (`.pptx`)、防丢前导零与长单号的多工作表 Excel (`.xlsx`)、带原生可编辑 OMML 数学公式的 Word (`.docx`)、OpenAPI/Swagger/Postman 接口文档、SQL DDL / Prisma / DBML 数据库字典与 Mermaid ER 图，以及 JSON Schema / TypeScript / Zod 字段规格书与 Mermaid `classDiagram` —— 无需 Python、无需 Docker、无需安装 Microsoft Office、无需 `npm install`。**
 
 只需 **Node.js `>=18`**，全部 OOXML 文档在本地纯内存编译输出（总计约 180 KB），零文件上传。
@@ -47,7 +49,7 @@
 
 - **免费每日额度（免登录、免绑卡）**：
   - `openapi_to_office` Markdown、`schema_to_office` Markdown / Mermaid ER 与 `types_to_office` Markdown / Mermaid `classDiagram` **不限次数**
-  - 每日原生 `.pptx`（2 份，≤8 页）、`.xlsx`（3 份，单表 ≤100 行）、`.docx`（2 份）、OpenAPI Office 套装（2 份，≤8 接口）、数据库字典套装（2 份，≤6 张表）、类型规格书套装（2 份，≤6 个类型）
+  - 每日原生 `.pptx`（2 份，≤8 页）、`.xlsx`（3 份，单表 ≤100 行）、`.docx`（2 份）、OpenAPI Office 套装（2 份，≤8 接口）、数据库字典套装（2 份，≤6 张表）、类型规格书套装（2 份，≤8 个类型）
 - **全家桶终身买断（`$24.90` 一次买断，无需月付；较 3 款单品省 34%，并赠送 SpecSnap、SchemaSnap 与 TypeSnap）**：
   - 一枚 Creem 密钥同时解锁本 **7 工具 MCP 服务器**、[六合一离线单文件 HTML 套件 v1.2.0 + CLI](https://lang-d.github.io/agentpulse-suite/)、全部 7 个在线 Web 工具、Edge/Firefox 浏览器扩展及 VS Code 插件（支持国际卡/支付宝结账通道，取决于地区）→ **[前往购买全家桶（$24.90 永久买断）](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**
 
@@ -58,8 +60,8 @@
 - **TableSnap（安全 Excel）**：[Web](https://tablesnap.doushahelp.win/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/mgcbgaiglliaoaccajflippglcknllco) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx)
 - **Chat2Office（Word 原生公式）**：[Web](https://chat2office.doushahelp.win/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx)
 - **SpecSnap（API 文档）**：[Web](https://lang-d.github.io/specsnap/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api)
-- **SchemaSnap（数据库字典）**：[Web](https://lang-d.github.io/schemasnap/) · [Release `v1.0.0`](https://github.com/lang-d/schemasnap/releases/tag/v1.0.0)
-- **TypeSnap（JSON Schema/TS/Zod 字段文档）**：[Web](https://lang-d.github.io/typesnap/) · [GitHub](https://github.com/lang-d/typesnap)
+- **SchemaSnap（数据库字典）**：[Web](https://lang-d.github.io/schemasnap/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/lhghldagbiokkcllepdnbmpihjdghldf) · [Release `v1.0.0`](https://github.com/lang-d/schemasnap/releases/tag/v1.0.0)
+- **TypeSnap（JSON Schema/TS/Zod 字段文档）**：[Web](https://lang-d.github.io/typesnap/) · [GitHub](https://github.com/lang-d/typesnap) · Edge/Firefox 商店审核中
 
 ## 隐私与许可说明
 
