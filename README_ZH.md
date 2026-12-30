@@ -61,7 +61,7 @@
 - **Chat2Office（Word 原生公式）**：[Web](https://chat2office.doushahelp.win/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx)
 - **SpecSnap（API 文档）**：[Web](https://lang-d.github.io/specsnap/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api)
 - **SchemaSnap（数据库字典）**：[Web](https://lang-d.github.io/schemasnap/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/lhghldagbiokkcllepdnbmpihjdghldf) · [Release `v1.0.0`](https://github.com/lang-d/schemasnap/releases/tag/v1.0.0)
-- **TypeSnap（JSON Schema/TS/Zod 字段文档）**：[Web](https://lang-d.github.io/typesnap/) · [GitHub](https://github.com/lang-d/typesnap) · Edge/Firefox 商店审核中
+- **TypeSnap（JSON Schema/TS/Zod 字段文档）**：[Web](https://lang-d.github.io/typesnap/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/gohlogpfblkbjkdegbpdldmpplngelck) · [Release `v1.0.0`](https://github.com/lang-d/typesnap/releases/tag/v1.0.0) · Firefox 商店审核中
 
 ## 隐私与许可说明
 

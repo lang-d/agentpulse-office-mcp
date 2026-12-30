@@ -64,7 +64,7 @@ We maintain compatibility with [Glama MCP Servers](https://glama.ai/mcp/servers)
 - **Chat2Office Web**: https://chat2office.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx
 - **SpecSnap Web**: https://lang-d.github.io/specsnap/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh · **VS Code (Live)**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api
 - **SchemaSnap Web**: https://lang-d.github.io/schemasnap/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/lhghldagbiokkcllepdnbmpihjdghldf · Firefox AMO in review · **Release (v1.0.0 `.vsix` / `.zip`)**: https://github.com/lang-d/schemasnap/releases/tag/v1.0.0
-- **TypeSnap Web**: https://lang-d.github.io/typesnap/ · **Repo**: https://github.com/lang-d/typesnap (JSON Schema / TypeScript / Zod → Word/Excel/Mermaid `classDiagram`) · Edge & Firefox AMO in review
+- **TypeSnap Web**: https://lang-d.github.io/typesnap/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/gohlogpfblkbjkdegbpdldmpplngelck · **Release (v1.0.0 `.zip`)**: https://github.com/lang-d/typesnap/releases/tag/v1.0.0 · Firefox AMO in review (JSON Schema / TypeScript / Zod → Word/Excel/Mermaid `classDiagram`)
 
 ## License & Privacy
 
