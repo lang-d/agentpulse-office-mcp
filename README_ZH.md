@@ -47,8 +47,8 @@
 - **免费每日额度（免登录、免绑卡）**：
   - `openapi_to_office` Markdown 与 `schema_to_office` Markdown / Mermaid ER **不限次数**
   - 每日原生 `.pptx`（2 份，≤8 页）、`.xlsx`（3 份，单表 ≤100 行）、`.docx`（2 份）、OpenAPI Office 套装（2 份，≤8 接口）、数据库字典套装（2 份，≤6 张表）
-- **全家桶终身买断（`\$24.90` 一次买断，无需月付；较 3 款单品省 34%，并赠送 SpecSnap 与 SchemaSnap）**：
-  - 一枚 Creem 密钥同时解锁本 **MCP 服务器**、[五合一离线单文件 HTML 套件 + CLI](https://lang-d.github.io/agentpulse-suite/)、全部 5 个在线 Web 工具、Edge/Firefox 浏览器扩展及 VS Code 插件（支持国际卡/支付宝结账通道，取决于地区）→ **[前往购买全家桶（\$24.90 永久买断）](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**
+- **全家桶终身买断（`$24.90` 一次买断，无需月付；较 3 款单品省 34%，并赠送 SpecSnap 与 SchemaSnap）**：
+  - 一枚 Creem 密钥同时解锁本 **MCP 服务器**、[五合一离线单文件 HTML 套件 + CLI](https://lang-d.github.io/agentpulse-suite/)、全部 5 个在线 Web 工具、Edge/Firefox 浏览器扩展及 VS Code 插件（支持国际卡/支付宝结账通道，取决于地区）→ **[前往购买全家桶（$24.90 永久买断）](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**
 
 ## 配套工具矩阵
 
