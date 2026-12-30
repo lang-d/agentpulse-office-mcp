@@ -1,10 +1,10 @@
 # AgentPulse Office MCP（零依赖本地 Office 文档 MCP 服务器）
 
-[English README](./README.md) · [官方 MCP Registry (`v1.1.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem 公开店面](https://www.creem.io/stores/chat2office)
+[English README](./README.md) · [官方 MCP Registry (`v1.2.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem 公开店面](https://www.creem.io/stores/chat2office)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
-**让 Claude Desktop、Cursor、Windsurf、Cline 与 VS Code Copilot 直接在本地生成原生可编辑的 PowerPoint (`.pptx`)、防丢前导零与长单号的多工作表 Excel (`.xlsx`)、带原生可编辑 OMML 数学公式的 Word (`.docx`)、OpenAPI/Swagger/Postman 接口文档，以及 SQL DDL / Prisma / DBML 数据库字典与 Mermaid ER 图 —— 无需 Python、无需 Docker、无需安装 Microsoft Office、无需 `npm install`。**
+**让 Claude Desktop、Cursor、Windsurf、Cline 与 VS Code Copilot 直接在本地生成原生可编辑的 PowerPoint (`.pptx`)、防丢前导零与长单号的多工作表 Excel (`.xlsx`)、带原生可编辑 OMML 数学公式的 Word (`.docx`)、OpenAPI/Swagger/Postman 接口文档、SQL DDL / Prisma / DBML 数据库字典与 Mermaid ER 图，以及 JSON Schema / TypeScript / Zod 字段规格书与 Mermaid `classDiagram` —— 无需 Python、无需 Docker、无需安装 Microsoft Office、无需 `npm install`。**
 
 只需 **Node.js `>=18`**，全部 OOXML 文档在本地纯内存编译输出（总计约 180 KB），零文件上传。
 
@@ -23,7 +23,7 @@
 ## 一键安装包与快速接入
 
 - **Claude Desktop 一键扩展包（`.mcpb`）**：[下载 `agentpulse-office-mcp-1.2.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.0/agentpulse-office-mcp-1.2.0.mcpb)
-- **源码压缩包**：[下载 `v1.1.0` Release](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)
+- **源码压缩包**：[下载 `v1.2.0` Release](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)
 
 在 Claude Desktop / Cursor / Windsurf / VS Code 的 MCP 配置中加入：
 
@@ -46,14 +46,14 @@
 ## 免费额度与永久买断定价
 
 - **免费每日额度（免登录、免绑卡）**：
-  - `openapi_to_office` Markdown 与 `schema_to_office` Markdown / Mermaid ER **不限次数**
-  - 每日原生 `.pptx`（2 份，≤8 页）、`.xlsx`（3 份，单表 ≤100 行）、`.docx`（2 份）、OpenAPI Office 套装（2 份，≤8 接口）、数据库字典套装（2 份，≤6 张表）
-- **全家桶终身买断（`$24.90` 一次买断，无需月付；较 3 款单品省 34%，并赠送 SpecSnap 与 SchemaSnap）**：
-  - 一枚 Creem 密钥同时解锁本 **MCP 服务器**、[五合一离线单文件 HTML 套件 + CLI](https://lang-d.github.io/agentpulse-suite/)、全部 5 个在线 Web 工具、Edge/Firefox 浏览器扩展及 VS Code 插件（支持国际卡/支付宝结账通道，取决于地区）→ **[前往购买全家桶（$24.90 永久买断）](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**
+  - `openapi_to_office` Markdown、`schema_to_office` Markdown / Mermaid ER 与 `types_to_office` Markdown / Mermaid `classDiagram` **不限次数**
+  - 每日原生 `.pptx`（2 份，≤8 页）、`.xlsx`（3 份，单表 ≤100 行）、`.docx`（2 份）、OpenAPI Office 套装（2 份，≤8 接口）、数据库字典套装（2 份，≤6 张表）、类型规格书套装（2 份，≤6 个类型）
+- **全家桶终身买断（`$24.90` 一次买断，无需月付；较 3 款单品省 34%，并赠送 SpecSnap、SchemaSnap 与 TypeSnap）**：
+  - 一枚 Creem 密钥同时解锁本 **7 工具 MCP 服务器**、[六合一离线单文件 HTML 套件 v1.2.0 + CLI](https://lang-d.github.io/agentpulse-suite/)、全部 7 个在线 Web 工具、Edge/Firefox 浏览器扩展及 VS Code 插件（支持国际卡/支付宝结账通道，取决于地区）→ **[前往购买全家桶（$24.90 永久买断）](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**
 
 ## 配套工具矩阵
 
-- **五合一离线单文件 HTML + 零依赖 CLI**：https://lang-d.github.io/agentpulse-suite/
+- **六合一离线单文件 HTML v1.2.0 + 零依赖 CLI**：https://lang-d.github.io/agentpulse-suite/
 - **SlideSnap（PPTX）**：[Web](https://slidesnap.doushahelp.win/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/ebnaglgofhehjlhjbkelanbhbnkljkjp) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.slidesnap-pptx)
 - **TableSnap（安全 Excel）**：[Web](https://tablesnap.doushahelp.win/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/mgcbgaiglliaoaccajflippglcknllco) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx)
 - **Chat2Office（Word 原生公式）**：[Web](https://chat2office.doushahelp.win/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx)
