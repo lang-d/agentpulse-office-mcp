@@ -109,7 +109,7 @@ function checkQuota(tool) {
   if (state.isPro) return { allowed: true, remaining: Infinity };
   if (state.date !== todayKey()) {
     state.date = todayKey();
-    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 };
+    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0, types: 0 };
   }
   const remaining = Math.max(0, FREE_DAILY_LIMITS[tool] - Number(state.used[tool] || 0));
   return { allowed: remaining > 0, remaining };
@@ -119,7 +119,7 @@ function recordUsage(tool) {
   if (state.isPro) return;
   if (state.date !== todayKey()) {
     state.date = todayKey();
-    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 };
+    state.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0, types: 0 };
   }
   state.used[tool] = Number(state.used[tool] || 0) + 1;
   saveState(state);
