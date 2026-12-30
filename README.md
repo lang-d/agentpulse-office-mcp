@@ -8,7 +8,7 @@
 
 Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `openpyxl`, `LibreOffice`, or Docker containers, `agentpulse-office-mcp` runs anywhere **Node.js `>=18`** is installed using pure JavaScript OOXML generators (~180 KB total).
 
-## 6 Included Tools
+## 7 Included Tools
 
 | Tool | What It Generates | Key Guarantee |
 | :--- | :--- | :--- |
@@ -17,12 +17,13 @@ Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `ope
 | `markdown_latex_to_docx` | Word (`.docx`) | Double-click editable OMML equations (`<m:oMath>`), never blurry PNG images |
 | `openapi_to_office` | Word spec (`.docx`) + 4-sheet Excel QA (`.xlsx`) + `.md` | OpenAPI 3.x (JSON/YAML), Swagger 2.0 & Postman v2.1 |
 | `schema_to_office` | Word Data Dictionary (`.docx`) + 4-sheet Excel (`.xlsx`) + `.md` + Mermaid `erDiagram` | MySQL, PostgreSQL, SQLite DDL, Prisma `schema.prisma` & DBML |
-| `activate_pro_license` | Quota status / Creem key check | Unlocks unlimited daily exports, slides, rows, endpoints, tables & all themes |
+| `types_to_office` | Word Field Spec (`.docx`) + 4-sheet Excel (`.xlsx`) + `.md` + Mermaid `classDiagram` | JSON Schema (Draft-07/2020-12), TypeScript interfaces/enums & Zod schemas |
+| `activate_pro_license` | Quota status / Creem key check | Unlocks unlimited daily exports, slides, rows, endpoints, tables, types & all themes |
 
 ## Official MCP Registry & One-Click `.mcpb` Bundle
 
-- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.1.0` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
-- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.1.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.1.0/agentpulse-office-mcp-1.1.0.mcpb)
+- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.2.0` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
+- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.2.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.0/agentpulse-office-mcp-1.2.0.mcpb)
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / VS Code)
 
@@ -61,6 +62,7 @@ We maintain compatibility with [Glama MCP Servers](https://glama.ai/mcp/servers)
 - **Chat2Office Web**: https://chat2office.doushahelp.win/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco · **VS Code**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx
 - **SpecSnap Web**: https://lang-d.github.io/specsnap/ · **Edge (Live)**: https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh · **VS Code (Live)**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api
 - **SchemaSnap Web**: https://lang-d.github.io/schemasnap/ · **Release (v1.0.0 `.vsix` / `.zip`)**: https://github.com/lang-d/schemasnap/releases/tag/v1.0.0 · Firefox AMO in review
+- **TypeSnap Web**: https://lang-d.github.io/typesnap/ · **Repo**: https://github.com/lang-d/typesnap (JSON Schema / TypeScript / Zod → Word/Excel/Mermaid `classDiagram`)
 
 ## License & Privacy
 

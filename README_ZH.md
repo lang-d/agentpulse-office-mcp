@@ -8,7 +8,7 @@
 
 只需 **Node.js `>=18`**，全部 OOXML 文档在本地纯内存编译输出（总计约 180 KB），零文件上传。
 
-## 6 个内置工具
+## 7 个内置工具
 
 | 工具名 | 输出产物 | 核心保证 |
 | :--- | :--- | :--- |
@@ -17,11 +17,12 @@
 | `markdown_latex_to_docx` | Word (`.docx`) | `$LaTeX$` 公式转为 Word/WPS 原生可双击编辑的 OMML 公式（`<m:oMath>`），非模糊图片 |
 | `openapi_to_office` | Word 接口文档 + 4 表 Excel 测试矩阵 + Markdown | 支持 OpenAPI 3.x（JSON/YAML）、Swagger 2.0、Postman v2.1 |
 | `schema_to_office` | Word 数据库说明书 + 4 表 Excel 字典 + Markdown + Mermaid `erDiagram` | 支持 MySQL / PostgreSQL / SQLite DDL、Prisma `schema.prisma` 与 DBML |
+| `types_to_office` | Word 字段规格书 + 4 表 Excel 矩阵 + Markdown + Mermaid `classDiagram` | 支持 JSON Schema（Draft-07/2020-12）、TypeScript 接口/枚举与 Zod schema |
 | `activate_pro_license` | 额度查询 / 激活 Creem 永久密钥 | 一码解锁全端无限导出与全部 Pro 主题 |
 
 ## 一键安装包与快速接入
 
-- **Claude Desktop 一键扩展包（`.mcpb`）**：[下载 `agentpulse-office-mcp-1.1.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.1.0/agentpulse-office-mcp-1.1.0.mcpb)
+- **Claude Desktop 一键扩展包（`.mcpb`）**：[下载 `agentpulse-office-mcp-1.2.0.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.0/agentpulse-office-mcp-1.2.0.mcpb)
 - **源码压缩包**：[下载 `v1.1.0` Release](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)
 
 在 Claude Desktop / Cursor / Windsurf / VS Code 的 MCP 配置中加入：
@@ -58,6 +59,7 @@
 - **Chat2Office（Word 原生公式）**：[Web](https://chat2office.doushahelp.win/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx)
 - **SpecSnap（API 文档）**：[Web](https://lang-d.github.io/specsnap/) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh) · [VS Code](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api)
 - **SchemaSnap（数据库字典）**：[Web](https://lang-d.github.io/schemasnap/) · [Release `v1.0.0`](https://github.com/lang-d/schemasnap/releases/tag/v1.0.0)
+- **TypeSnap（JSON Schema/TS/Zod 字段文档）**：[Web](https://lang-d.github.io/typesnap/) · [GitHub](https://github.com/lang-d/typesnap)
 
 ## 隐私与许可说明
 

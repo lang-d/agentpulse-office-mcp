@@ -9,7 +9,8 @@
  *   3. markdown_latex_to_docx -> Word (.docx) with double-click editable OMML equations
  *   4. openapi_to_office      -> OpenAPI/Swagger/Postman -> Word (.docx) + 4-sheet Excel (.xlsx) + Markdown
  *   5. schema_to_office       -> SQL DDL/Prisma/DBML -> Word Data Dictionary (.docx) + 4-sheet Excel (.xlsx) + Mermaid ER
- *   6. activate_pro_license   -> One-time keyless Creem license activation ($24.90 All-Access Bundle)
+ *   6. types_to_office        -> JSON Schema/TypeScript/Zod -> Word Spec (.docx) + 4-sheet Excel (.xlsx) + Mermaid classDiagram
+ *   7. activate_pro_license   -> One-time keyless Creem license activation ($24.90 All-Access Bundle)
  *
  * Optional env vars:
  *   AGENTPULSE_LICENSE_KEY  - Creem All-Access Pro license key (unlocks unlimited daily exports & Pro themes)
@@ -27,28 +28,29 @@ import { parseMarkdownToBlocks } from "./lib/parsers.js";
 import { buildDocxBytes } from "./lib/docxBuilder.js";
 import { parseApiSpec, specToSheets, specToMarkdown, specToDocxConversation } from "./lib/apiSpecParser.js";
 import { parseSchema, schemaToSheets, schemaToMarkdown, schemaToDocxConversation, schemaToMermaidEr } from "./lib/schemaParser.js";
+import { parseTypes, typesToSheets, typesToMarkdown, typesToDocxConversation, typesToMermaidClass } from "./lib/typeParser.js";
 
 const SERVER_NAME = "agentpulse-office-mcp";
-const SERVER_VERSION = "1.1.0";
+const SERVER_VERSION = "1.2.0";
 const BUNDLE_URL = "https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk";
 const ACTIVATE_URL = "https://api.creem.io/v1/client/licenses/activate";
 const STATE_PATH = path.join(os.homedir(), ".agentpulse-mcp-state.json");
 
-const FREE_DAILY_LIMITS = { pptx: 2, xlsx: 3, docx: 2, spec: 2, schema: 2 };
-const FREE_CAPS = { slidesMax: 8, rowsMax: 100, endpointsMax: 8, tablesMax: 6 };
+const FREE_DAILY_LIMITS = { pptx: 2, xlsx: 3, docx: 2, spec: 2, schema: 2, types: 2 };
+const FREE_CAPS = { slidesMax: 8, rowsMax: 100, endpointsMax: 8, tablesMax: 6, typesMax: 8 };
 
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
 }
 
 function loadState() {
-  const fresh = { isPro: false, licenseKey: "", date: todayKey(), used: { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 } };
+  const fresh = { isPro: false, licenseKey: "", date: todayKey(), used: { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0, types: 0 } };
   try {
     if (!fs.existsSync(STATE_PATH)) return fresh;
     const raw = JSON.parse(fs.readFileSync(STATE_PATH, "utf8"));
     if (raw.date !== todayKey()) {
       raw.date = todayKey();
-      raw.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0 };
+      raw.used = { pptx: 0, xlsx: 0, docx: 0, spec: 0, schema: 0, types: 0 };
     }
     return { ...fresh, ...raw, used: { ...fresh.used, ...(raw.used || {}) } };
   } catch {
@@ -211,6 +213,21 @@ const TOOLS = [
       required: ["schema"],
       properties: {
         schema: { type: "string", description: "SQL DDL (CREATE TABLE...), Prisma schema.prisma, or DBML Table definitions." },
+        format: { type: "string", enum: ["both", "docx", "xlsx", "markdown", "mermaid"], description: "Output format (default both = .docx + .xlsx)." },
+        output_prefix: { type: "string", description: "Optional path prefix without extension (produces <prefix>.docx / <prefix>.xlsx)." },
+        return_base64: { type: "boolean", description: "Set true to include base64 bytes for generated binary files." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "types_to_office",
+    description: "Convert JSON Schema (Draft-07/2020-12), TypeScript interfaces/types/enums, or Zod schemas into a client-ready Word Field Spec (.docx), a 4-sheet Excel Field Matrix (.xlsx: Types, Fields, Constraints, Relations), Markdown, or Mermaid classDiagram (Markdown/Mermaid unlimited free). Free tier: 2 Office exports/day (max 8 types).",
+    inputSchema: {
+      type: "object",
+      required: ["source"],
+      properties: {
+        source: { type: "string", description: "JSON Schema JSON, TypeScript interface/type/enum source, or Zod z.object/z.enum source." },
         format: { type: "string", enum: ["both", "docx", "xlsx", "markdown", "mermaid"], description: "Output format (default both = .docx + .xlsx)." },
         output_prefix: { type: "string", description: "Optional path prefix without extension (produces <prefix>.docx / <prefix>.xlsx)." },
         return_base64: { type: "boolean", description: "Set true to include base64 bytes for generated binary files." },
@@ -382,6 +399,43 @@ async function handleToolCall(name, args = {}) {
       out.files.xlsx = { path: xlsxPath, bytes: xlsxBytes.length, sheets: sheets.map((s) => s.name), ...(args.return_base64 ? { base64: Buffer.from(xlsxBytes).toString("base64") } : {}) };
     }
     recordUsage("schema");
+    return okText(out);
+  }
+
+  if (name === "types_to_office") {
+    const spec = parseTypes(String(args.source || ""));
+    const fmt = args.format || "both";
+    if (fmt === "markdown") return okText(typesToMarkdown(spec));
+    if (fmt === "mermaid") return okText(typesToMermaidClass(spec));
+    const q = checkQuota("types");
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.types} TypeSnap exports/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    const cap = state.isPro ? Infinity : FREE_CAPS.typesMax;
+    const prefix = resolveOutputPath(args.output_prefix, `${safeName(spec.title, "types_spec")}`);
+    const out = {
+      ok: true,
+      format: spec.format,
+      title: spec.title,
+      totalTypes: spec.types.length,
+      totalRelations: spec.relations.length,
+      truncatedToFreeCap: !state.isPro && spec.types.length > FREE_CAPS.typesMax,
+      mermaidClass: typesToMermaidClass(spec, { maxTypes: cap }),
+      files: {},
+    };
+    if (fmt === "both" || fmt === "docx") {
+      const conv = typesToDocxConversation(spec, parseMarkdownToBlocks, { maxTypes: cap });
+      const docxBytes = buildDocxBytes(conv, { template: "academic", includePrompts: false });
+      const docxPath = `${prefix}.docx`;
+      fs.writeFileSync(docxPath, docxBytes);
+      out.files.docx = { path: docxPath, bytes: docxBytes.length, ...(args.return_base64 ? { base64: Buffer.from(docxBytes).toString("base64") } : {}) };
+    }
+    if (fmt === "both" || fmt === "xlsx") {
+      const sheets = typesToSheets(spec, { maxTypes: cap });
+      const xlsxBytes = buildXlsxBytes(sheets, { preserveLeadingZeros: true, parseNumbers: true, freezeHeader: true });
+      const xlsxPath = `${prefix}.xlsx`;
+      fs.writeFileSync(xlsxPath, xlsxBytes);
+      out.files.xlsx = { path: xlsxPath, bytes: xlsxBytes.length, sheets: sheets.map((s) => s.name), ...(args.return_base64 ? { base64: Buffer.from(xlsxBytes).toString("base64") } : {}) };
+    }
+    recordUsage("types");
     return okText(out);
   }
 

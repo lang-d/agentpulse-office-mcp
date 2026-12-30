@@ -44,7 +44,7 @@ try {
 
   const list = await rpc("tools/list", {});
   const names = list.result.tools.map((t) => t.name).sort();
-  assert.deepEqual(names, ["activate_pro_license", "data_to_xlsx", "markdown_latex_to_docx", "markdown_to_pptx", "openapi_to_office", "schema_to_office"]);
+  assert.deepEqual(names, ["activate_pro_license", "data_to_xlsx", "markdown_latex_to_docx", "markdown_to_pptx", "openapi_to_office", "schema_to_office", "types_to_office"]);
 
   const ppt = await rpc("tools/call", {
     name: "markdown_to_pptx",
@@ -128,13 +128,30 @@ try {
   assert.ok(schMermaid.result.content[0].text.includes("erDiagram"));
   assert.ok(schMermaid.result.content[0].text.includes("User ||--o{ Post"));
 
+  const tsRes = await rpc("tools/call", {
+    name: "types_to_office",
+    arguments: {
+      source: "export interface Order { /** ID */ id: string; sku: string; items?: Item[]; }\nexport interface Item { code: string; qty: number; }",
+      format: "both",
+      output_prefix: "types_out",
+    },
+  });
+  const tsJson = JSON.parse(tsRes.result.content[0].text);
+  assert.equal(tsJson.ok, true);
+  assert.equal(tsJson.totalTypes, 2);
+  assert.ok(tsJson.mermaidClass.includes("Order --> Item"));
+  assert.ok(fs.statSync(tsJson.files.docx.path).size > 5000);
+  assert.ok(fs.statSync(tsJson.files.xlsx.path).size > 5000);
+  assert.deepEqual(tsJson.files.xlsx.sheets, ["Types", "Fields", "Constraints", "Relations"]);
+
   const lic = await rpc("tools/call", { name: "activate_pro_license", arguments: {} });
   const licJson = JSON.parse(lic.result.content[0].text);
   assert.equal(licJson.isPro, false);
   assert.equal(licJson.dailyFreeRemaining.pptx, 1);
   assert.equal(licJson.dailyFreeRemaining.schema, 1);
+  assert.equal(licJson.dailyFreeRemaining.types, 1);
 
-  console.log(`MCP_TEST_PASS tools=${names.length} pptx=${pptJson.bytes} xlsx=${xlsJson.bytes} docx=${docJson.bytes} spec_docx=${specJson.files.docx.bytes} spec_xlsx=${specJson.files.xlsx.bytes} schema_docx=${schJson.files.docx.bytes} schema_xlsx=${schJson.files.xlsx.bytes}`);
+  console.log(`MCP_TEST_PASS tools=${names.length} pptx=${pptJson.bytes} xlsx=${xlsJson.bytes} docx=${docJson.bytes} spec_docx=${specJson.files.docx.bytes} spec_xlsx=${specJson.files.xlsx.bytes} schema_docx=${schJson.files.docx.bytes} schema_xlsx=${schJson.files.xlsx.bytes} types_docx=${tsJson.files.docx.bytes} types_xlsx=${tsJson.files.xlsx.bytes}`);
 } finally {
   child.kill();
 }
