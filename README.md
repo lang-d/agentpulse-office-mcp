@@ -1,10 +1,10 @@
 # AgentPulse Office MCP (`zero-dependency`)
-[中文文档](./README_ZH.md) · [Official MCP Registry (`v1.2.1`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
+[中文文档](./README_ZH.md) · [Official MCP Registry (`v1.2.1`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [Creem Storefront](https://www.creem.io/stores/chat2office)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
 > **🎉 New Year 2027 Launch Offer (ends Jan 6, max 25 redemptions):** use code **`NEWYEAR27`** for **20% off → `$19.92` flat** (tax included, regular `$24.90` one-time).
-> **Free daily tier included (no login, no API key).** Need unlimited slides, rows, tables, types & all 4 themes? **[All-Access Lifetime Pro Bundle — $24.90 one-time (`$19.92` w/ `NEWYEAR27`)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** (Cards · Apple Pay · Alipay · 14-day refund · unlocks MCP + 6-in-1 Offline HTML Suite + all browser/VS Code extensions).
+> **Free daily tier included (no login, no API key).** Need unlimited slides, rows, tables, types & all 4 themes? **[All-Access Lifetime Pro Bundle — $24.90 one-time (`$19.92` w/ `NEWYEAR27`)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** (Cards · Apple Pay · Alipay · 14-day refund · unlocks MCP + 6-in-1 Offline HTML Suite + all browser/VS Code extensions) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp).
 
 
 **Let Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot generate native editable PowerPoint (`.pptx`), safe Excel (`.xlsx`), Word (`.docx`) with editable OMML math equations, OpenAPI/Swagger/Postman docs, SQL DDL / Prisma / DBML Data Dictionaries + Mermaid ER, and JSON Schema / TypeScript / Zod Field Specs + Mermaid `classDiagram` — 100% locally with ZERO Python, ZERO Docker, ZERO Office, and ZERO `npm install`.**
