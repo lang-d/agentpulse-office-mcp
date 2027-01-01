@@ -3,8 +3,8 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
-> **🎉 New Year 2027 Launch Offer (ends Jan 6, max 25 redemptions):** use code **`NEWYEAR27`** for **20% off → `$19.92` flat** (tax included, regular `$24.90` one-time).
-> **Free daily tier included (no login, no API key).** Need unlimited slides, rows, tables, types & all 4 themes? **[All-Access Lifetime Pro Bundle — $24.90 one-time (`$19.92` w/ `NEWYEAR27`)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** (Cards · Apple Pay · Alipay · 14-day refund · unlocks MCP + 6-in-1 Offline HTML Suite + all browser/VS Code extensions) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp).
+> **🎉 New Year 2027 Price Drop (through Jan 6, no code needed):** All-Access Pro Bundle is now **`$14.90` one-time** (was `$24.90` · tax included · extra 20% off w/ `NEWYEAR27` → **`$11.92`**). Singles from **`$4.90`**.
+> **Free daily tier included (no login, no API key).** Need unlimited slides, rows, tables, types & all 4 themes? **[All-Access Lifetime Pro Bundle — $14.90 one-time (`$11.92` w/ `NEWYEAR27`)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** (Cards · Apple Pay · Alipay · 14-day refund · unlocks MCP + 6-in-1 Offline HTML Suite + all browser/VS Code extensions) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp).
 
 
 **Let Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot generate native editable PowerPoint (`.pptx`), safe Excel (`.xlsx`), Word (`.docx`) with editable OMML math equations, OpenAPI/Swagger/Postman docs, SQL DDL / Prisma / DBML Data Dictionaries + Mermaid ER, and JSON Schema / TypeScript / Zod Field Specs + Mermaid `classDiagram` — 100% locally with ZERO Python, ZERO Docker, ZERO Office, and ZERO `npm install`.**
@@ -51,7 +51,7 @@ Optional: add `"AGENTPULSE_LICENSE_KEY": "YOUR-CREEM-KEY"` to `env` to unlock un
 ## Free Tier & Lifetime Pro Pricing
 
 - **Free Daily Tier (no login, no key)**: unlimited `openapi_to_office` Markdown, `schema_to_office` Markdown & Mermaid ER, `types_to_office` Markdown & Mermaid `classDiagram` + daily native `.pptx` (2/day, max 8 slides), `.xlsx` (3/day, max 100 rows/sheet), `.docx` (2/day), OpenAPI Office packs (2/day, max 8 endpoints), Database Data Dictionaries (2/day, max 6 tables), and Type Spec packs (2/day, max 8 types).
-- **All-Access Pro Lifetime Bundle (`$24.90` one-time, save 34% vs. 3 singles — SpecSnap, SchemaSnap & TypeSnap included)**: one Creem license key unlocks unlimited exports across this **7-tool MCP server**, the [6-in-1 Portable Offline HTML Suite v1.2.0](https://lang-d.github.io/agentpulse-suite/), all 7 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
+- **All-Access Pro Lifetime Bundle (`$14.90` one-time, SpecSnap, SchemaSnap & TypeSnap included)**: one Creem license key unlocks unlimited exports across this **7-tool MCP server**, the [6-in-1 Portable Offline HTML Suite v1.2.0](https://lang-d.github.io/agentpulse-suite/), all 7 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($14.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
 
 ## Glama & MCP Inspector
 
