@@ -1,0 +1,286 @@
+{
+  "author": "AgentPulse Studio (lang-d)",
+  "authorUrl": "https://github.com/lang-d",
+  "category": "developer",
+  "description": "Zero-dependency local MCP server that generates native editable PowerPoint (.pptx), safe multi-sheet Excel (.xlsx), Word (.docx) with editable OMML math equations, OpenAPI/Swagger/Postman docs, SQL DDL/Prisma/DBML data dictionaries, and JSON Schema/TypeScript/Zod field specs.",
+  "homepage": "https://lang-d.github.io/agentpulse-suite/",
+  "identifier": "lang-d-agentpulse-office-mcp",
+  "name": "AgentPulse Office MCP",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "pptx",
+    "powerpoint",
+    "xlsx",
+    "excel",
+    "docx",
+    "word",
+    "omml",
+    "latex",
+    "openapi",
+    "swagger",
+    "postman",
+    "sql",
+    "prisma",
+    "dbml",
+    "data-dictionary",
+    "er-diagram",
+    "zero-dependency",
+    "local-first"
+  ],
+  "tools": [
+    {
+      "name": "markdown_to_pptx",
+      "description": "Convert a Markdown presentation outline (use --- between slides) into a native editable 16:9 PowerPoint (.pptx) with KPI cards, native tables, code blocks, and speaker notes. Free tier: 2 decks/day (max 8 slides, navy theme). Pro unlocks unlimited decks/slides and all 4 themes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "description": "Slide outline in Markdown (separate slides with ---; optional 'Speaker Notes: ...')."
+          },
+          "title": {
+            "type": "string",
+            "description": "Optional deck title used for metadata and default filename."
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "navy",
+              "slate",
+              "editorial",
+              "emerald"
+            ],
+            "description": "Slide color theme (navy is free; slate/editorial/emerald require Pro)."
+          },
+          "include_notes": {
+            "type": "boolean",
+            "description": "Include PowerPoint speaker notes (default true)."
+          },
+          "output_path": {
+            "type": "string",
+            "description": "Optional output .pptx file path."
+          },
+          "return_base64": {
+            "type": "boolean",
+            "description": "Set true to include base64 bytes in response instead of only writing to disk."
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "data_to_xlsx",
+      "description": "Convert CSV, TSV, JSON, nested JSONL, or Markdown tables into a clean multi-sheet Excel (.xlsx) workbook while preserving leading-zero SKUs (e.g. 004819) and 12+ digit order IDs as strict text strings. Free tier: 3 .xlsx exports/day (max 100 rows/sheet).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Raw CSV, TSV, JSON, JSONL, or Markdown table content."
+          },
+          "format_hint": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "tsv",
+              "json",
+              "jsonl",
+              "md"
+            ],
+            "description": "Input format hint (default csv)."
+          },
+          "preserve_leading_zeros": {
+            "type": "boolean",
+            "description": "Protect leading-zero SKUs and 12+ digit numeric IDs as exact text (default true)."
+          },
+          "parse_numbers": {
+            "type": "boolean",
+            "description": "Convert standard numbers, currency, and percentages to typed Excel numbers (default true)."
+          },
+          "freeze_header": {
+            "type": "boolean",
+            "description": "Freeze header row in every sheet (default true)."
+          },
+          "output_path": {
+            "type": "string",
+            "description": "Optional output .xlsx file path."
+          },
+          "return_base64": {
+            "type": "boolean",
+            "description": "Set true to include base64 bytes in response."
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "markdown_latex_to_docx",
+      "description": "Convert Markdown containing inline ($...$) or display ($$...$$) LaTeX math equations, tables, and code blocks into a native Word (.docx) document with genuine double-click editable OMML equations (<m:oMath>). Free tier: 2 exports/day (academic template).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "description": "Markdown content with optional LaTeX math equations, tables, and fenced code blocks."
+          },
+          "title": {
+            "type": "string",
+            "description": "Optional document title."
+          },
+          "template": {
+            "type": "string",
+            "enum": [
+              "academic",
+              "executive",
+              "compact"
+            ],
+            "description": "Word styling template (academic is free; executive/compact require Pro)."
+          },
+          "output_path": {
+            "type": "string",
+            "description": "Optional output .docx file path."
+          },
+          "return_base64": {
+            "type": "boolean",
+            "description": "Set true to include base64 bytes in response."
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "openapi_to_office",
+      "description": "Convert an OpenAPI 3.x (JSON/YAML), Swagger 2.0, or Postman Collection v2.1 spec into a client-ready Word API specification (.docx), a 4-sheet Excel QA matrix (.xlsx: Endpoints, Parameters, Responses, Schemas), and/or Markdown (unlimited free). Free tier: 2 Office exports/day (max 8 endpoints).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "spec": {
+            "type": "string",
+            "description": "OpenAPI 3.x JSON/YAML, Swagger 2.0 JSON/YAML, or Postman Collection v2.1 JSON."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "both",
+              "docx",
+              "xlsx",
+              "markdown"
+            ],
+            "description": "Output format (default both = .docx + .xlsx)."
+          },
+          "output_prefix": {
+            "type": "string",
+            "description": "Optional path prefix without extension (produces <prefix>.docx / <prefix>.xlsx)."
+          },
+          "return_base64": {
+            "type": "boolean",
+            "description": "Set true to include base64 bytes for generated binary files."
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "schema_to_office",
+      "description": "Convert SQL DDL (MySQL, PostgreSQL, SQLite), Prisma schema.prisma, or DBML into a client-ready Word Data Dictionary (.docx), a 4-sheet Excel Data Dictionary (.xlsx: Tables, Columns, Indexes, ForeignKeys), Markdown, or Mermaid erDiagram (Markdown/Mermaid unlimited free). Free tier: 2 Office exports/day (max 6 tables).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string",
+            "description": "SQL DDL (CREATE TABLE...), Prisma schema.prisma, or DBML Table definitions."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "both",
+              "docx",
+              "xlsx",
+              "markdown",
+              "mermaid"
+            ],
+            "description": "Output format (default both = .docx + .xlsx)."
+          },
+          "output_prefix": {
+            "type": "string",
+            "description": "Optional path prefix without extension (produces <prefix>.docx / <prefix>.xlsx)."
+          },
+          "return_base64": {
+            "type": "boolean",
+            "description": "Set true to include base64 bytes for generated binary files."
+          }
+        },
+        "required": [
+          "schema"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "types_to_office",
+      "description": "Convert JSON Schema (Draft-07/2020-12), TypeScript interfaces/types/enums, or Zod schemas into a client-ready Word Field Spec (.docx), a 4-sheet Excel Field Matrix (.xlsx: Types, Fields, Constraints, Relations), Markdown, or Mermaid classDiagram (Markdown/Mermaid unlimited free). Free tier: 2 Office exports/day (max 8 types).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "JSON Schema JSON, TypeScript interface/type/enum source, or Zod z.object/z.enum source."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "both",
+              "docx",
+              "xlsx",
+              "markdown",
+              "mermaid"
+            ],
+            "description": "Output format (default both = .docx + .xlsx)."
+          },
+          "output_prefix": {
+            "type": "string",
+            "description": "Optional path prefix without extension (produces <prefix>.docx / <prefix>.xlsx)."
+          },
+          "return_base64": {
+            "type": "boolean",
+            "description": "Set true to include base64 bytes for generated binary files."
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "activate_pro_license",
+      "description": "Activate or inspect an AgentPulse All-Access Pro Lifetime License Key ($14.90 one-time ($11.92 with code NEWYEAR27) at Creem) to unlock unlimited daily exports, slides, rows, endpoints, and all themes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "license_key": {
+            "type": "string",
+            "description": "Optional Creem license key to activate. Omit to check current license status and daily free quota."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "version": "1.2.2"
+}

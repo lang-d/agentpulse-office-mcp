@@ -1,9 +1,9 @@
 # AgentPulse Office MCP (`zero-dependency`)
-[中文文档](./README_ZH.md) · [Official MCP Registry (`v1.2.1`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [Creem Storefront](https://www.creem.io/stores/chat2office)
+[中文文档](./README_ZH.md) · [Official MCP Registry (`v1.2.2`)](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [Creem Storefront](https://www.creem.io/stores/chat2office)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lang-d-agentpulse-office-mcp-3fc7f124/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lang-d-agentpulse-office-mcp-3fc7f124)
 
-> **🎉 New Year 2027 Price Drop (through Jan 6, no code needed):** All-Access Pro Bundle is now **`$14.90` one-time** (was `$24.90` · tax included · extra 20% off w/ `NEWYEAR27` → **`$11.92`**). Singles from **`$4.90`**.
+> **🎉 New Year 2027 Price Drop (through Jan 6, no code needed):** All-Access Pro Bundle is now **`$14.90` one-time** (tax included · extra 20% off w/ `NEWYEAR27` → **`$11.92`**). Singles from **`$4.90`**.
 > **Free daily tier included (no login, no API key).** Need unlimited slides, rows, tables, types & all 4 themes? **[All-Access Lifetime Pro Bundle — $14.90 one-time (`$11.92` w/ `NEWYEAR27`)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** (Cards · Apple Pay · Alipay · 14-day refund · unlocks MCP + 6-in-1 Offline HTML Suite + all browser/VS Code extensions) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp).
 
 
@@ -25,12 +25,12 @@ Unlike Python/COM Office MCP servers that require `pywin32`, `python-pptx`, `ope
 
 ## Official MCP Registry & One-Click `.mcpb` Bundle
 
-- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.2.1` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
-- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.2.1.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.1/agentpulse-office-mcp-1.2.1.mcpb)
+- **Official MCP Registry**: **`io.github.lang-d/agentpulse-office-mcp` `v1.2.2` (`active`)** — [Verify live API](https://registry.modelcontextprotocol.io/v0/servers?search=agentpulse-office-mcp)
+- **One-Click Claude Desktop Bundle (`.mcpb`)**: [Download `agentpulse-office-mcp-1.2.2.mcpb`](https://github.com/lang-d/agentpulse-office-mcp/releases/download/v1.2.2/agentpulse-office-mcp-1.2.2.mcpb)
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / VS Code)
 
-Clone this repo (or grab the [v1.2.1 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
+Clone this repo (or grab the [v1.2.2 release ZIP](https://github.com/lang-d/agentpulse-office-mcp/releases/latest)) and add:
 
 ```json
 {
@@ -51,7 +51,7 @@ Optional: add `"AGENTPULSE_LICENSE_KEY": "YOUR-CREEM-KEY"` to `env` to unlock un
 ## Free Tier & Lifetime Pro Pricing
 
 - **Free Daily Tier (no login, no key)**: unlimited `openapi_to_office` Markdown, `schema_to_office` Markdown & Mermaid ER, `types_to_office` Markdown & Mermaid `classDiagram` + daily native `.pptx` (2/day, max 8 slides), `.xlsx` (3/day, max 100 rows/sheet), `.docx` (2/day), OpenAPI Office packs (2/day, max 8 endpoints), Database Data Dictionaries (2/day, max 6 tables), and Type Spec packs (2/day, max 8 types).
-- **All-Access Pro Lifetime Bundle (`$14.90` one-time, SpecSnap, SchemaSnap & TypeSnap included)**: one Creem license key unlocks unlimited exports across this **7-tool MCP server**, the [6-in-1 Portable Offline HTML Suite v1.2.0](https://lang-d.github.io/agentpulse-suite/), all 7 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($14.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
+- **All-Access Pro Lifetime Bundle (`$14.90` one-time, SpecSnap, SchemaSnap & TypeSnap included)**: one Creem license key unlocks unlimited exports across this **7-tool MCP server**, the [6-in-1 Portable Offline HTML Suite v1.2.1](https://lang-d.github.io/agentpulse-suite/), all 7 live web apps, Edge/Firefox extensions, and VS Code extensions → **[Get Pro Bundle ($14.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)**.
 
 ## Glama & MCP Inspector
 

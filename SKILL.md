@@ -14,4 +14,4 @@ Use this MCP server whenever the user asks to turn Markdown, data tables, LaTeX 
 - `openapi_to_office` — OpenAPI 3.x (JSON/YAML), Swagger 2.0, Postman v2.1 → Word API Spec `.docx`, 4-sheet Excel QA Matrix `.xlsx`, or Markdown.
 - `schema_to_office` — SQL DDL (MySQL/PostgreSQL/SQLite), Prisma `schema.prisma`, DBML → Word Data Dictionary `.docx`, 4-sheet Excel `.xlsx` (`Tables`/`Columns`/`Indexes`/`ForeignKeys`), Markdown, or Mermaid `erDiagram`.
 - `types_to_office` — JSON Schema (Draft-07/2020-12), TypeScript interfaces/types/enums, Zod schemas → Word Field Spec `.docx`, 4-sheet Excel `.xlsx` (`Types`/`Fields`/`Constraints`/`Relations`), Markdown, or Mermaid `classDiagram`.
-- `activate_pro_license` — Check remaining daily free quota or activate an All-Access Pro Lifetime License Key (`$24.90` one-time at https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk).
+- `activate_pro_license` — Check remaining daily free quota or activate an All-Access Pro Lifetime License Key (`$14.90` one-time, `$11.92` with code `NEWYEAR27` at https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk).

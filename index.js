@@ -10,7 +10,7 @@
  *   4. openapi_to_office      -> OpenAPI/Swagger/Postman -> Word (.docx) + 4-sheet Excel (.xlsx) + Markdown
  *   5. schema_to_office       -> SQL DDL/Prisma/DBML -> Word Data Dictionary (.docx) + 4-sheet Excel (.xlsx) + Mermaid ER
  *   6. types_to_office        -> JSON Schema/TypeScript/Zod -> Word Spec (.docx) + 4-sheet Excel (.xlsx) + Mermaid classDiagram
- *   7. activate_pro_license   -> One-time keyless Creem license activation ($24.90 All-Access Bundle)
+ *   7. activate_pro_license   -> One-time keyless Creem license activation ($14.90 one-time ($11.92 with code NEWYEAR27) All-Access Bundle)
  *
  * Optional env vars:
  *   AGENTPULSE_LICENSE_KEY  - Creem All-Access Pro license key (unlocks unlimited daily exports & Pro themes)
@@ -31,7 +31,7 @@ import { parseSchema, schemaToSheets, schemaToMarkdown, schemaToDocxConversation
 import { parseTypes, typesToSheets, typesToMarkdown, typesToDocxConversation, typesToMermaidClass } from "./lib/typeParser.js";
 
 const SERVER_NAME = "agentpulse-office-mcp";
-const SERVER_VERSION = "1.2.1";
+const SERVER_VERSION = "1.2.2";
 const BUNDLE_URL = "https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk";
 const ACTIVATE_URL = "https://api.creem.io/v1/client/licenses/activate";
 const STATE_PATH = path.join(os.homedir(), ".agentpulse-mcp-state.json");
@@ -130,9 +130,9 @@ function freeMeta(tool, truncated, capDetail) {
   const rem = checkQuota(tool).remaining;
   const meta = { remainingFreeToday: rem };
   if (truncated) {
-    meta.upgradeNotice = `Output truncated to free-tier limit (${capDetail}). Unlock unlimited exports, full length, and all themes with a one-time Lifetime Pro key ($24.90): ${BUNDLE_URL}`;
+    meta.upgradeNotice = `Output truncated to free-tier limit (${capDetail}). Unlock unlimited exports, full length, and all themes with a one-time Lifetime Pro key ($14.90 one-time ($11.92 with code NEWYEAR27)): ${BUNDLE_URL}`;
   } else if (rem === 0) {
-    meta.upgradeNotice = `Daily free quota for this tool is now 0 remaining today. Unlock unlimited lifetime exports ($24.90 one-time): ${BUNDLE_URL}`;
+    meta.upgradeNotice = `Daily free quota for this tool is now 0 remaining today. Unlock unlimited lifetime exports ($14.90 one-time ($11.92 with code NEWYEAR27)): ${BUNDLE_URL}`;
   }
   return meta;
 }
@@ -249,7 +249,7 @@ const TOOLS = [
   },
   {
     name: "activate_pro_license",
-    description: "Activate or inspect an AgentPulse All-Access Pro Lifetime License Key ($24.90 one-time at Creem) to unlock unlimited daily exports, slides, rows, endpoints, and all themes.",
+    description: "Activate or inspect an AgentPulse All-Access Pro Lifetime License Key ($14.90 one-time ($11.92 with code NEWYEAR27) at Creem) to unlock unlimited daily exports, slides, rows, endpoints, and all themes.",
     inputSchema: {
       type: "object",
       properties: {
@@ -274,7 +274,7 @@ async function handleToolCall(name, args = {}) {
   if (name === "activate_pro_license") {
     if (args.license_key) {
       const res = await verifyLicenseKey(args.license_key);
-      if (!res.ok) return errText(`${res.error}\nGet a lifetime key ($24.90): ${BUNDLE_URL}`);
+      if (!res.ok) return errText(`${res.error}\nGet a lifetime key ($14.90 one-time ($11.92 with code NEWYEAR27)): ${BUNDLE_URL}`);
       return okText({ ok: true, isPro: true, message: "AgentPulse Pro activated! Unlimited exports and all themes unlocked.", ...res });
     }
     return okText({
@@ -286,7 +286,7 @@ async function handleToolCall(name, args = {}) {
 
   if (name === "markdown_to_pptx") {
     const q = checkQuota("pptx");
-    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.pptx} .pptx decks/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.pptx} .pptx decks/day) reached. Upgrade once ($14.90 one-time ($11.92 with code NEWYEAR27)) at ${BUNDLE_URL}`);
     const deck = parseMarkdownToDeck(String(args.markdown || ""), { deckTitle: args.title || "" });
     const themeId = state.isPro ? (args.theme || "navy") : "navy";
     const truncated = !state.isPro && deck.slides.length > FREE_CAPS.slidesMax;
@@ -302,7 +302,7 @@ async function handleToolCall(name, args = {}) {
 
   if (name === "data_to_xlsx") {
     const q = checkQuota("xlsx");
-    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.xlsx} .xlsx exports/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.xlsx} .xlsx exports/day) reached. Upgrade once ($14.90 one-time ($11.92 with code NEWYEAR27)) at ${BUNDLE_URL}`);
     const ext = args.format_hint || "csv";
     const sheets = fileToSheets(String(args.data || ""), `input.${ext}`);
     let truncated = false;
@@ -335,7 +335,7 @@ async function handleToolCall(name, args = {}) {
 
   if (name === "markdown_latex_to_docx") {
     const q = checkQuota("docx");
-    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.docx} .docx exports/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.docx} .docx exports/day) reached. Upgrade once ($14.90 one-time ($11.92 with code NEWYEAR27)) at ${BUNDLE_URL}`);
     const blocks = parseMarkdownToBlocks(String(args.markdown || ""));
     const title = args.title || blocks.find((b) => b.type === "heading")?.text || "Chat2Office_Document";
     const conv = { title, platform: SERVER_NAME, blocks, messages: [{ id: "m1", role: "assistant", blocks }] };
@@ -356,7 +356,7 @@ async function handleToolCall(name, args = {}) {
       return okText(specToMarkdown(spec));
     }
     const q = checkQuota("spec");
-    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.spec} SpecSnap exports/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.spec} SpecSnap exports/day) reached. Upgrade once ($14.90 one-time ($11.92 with code NEWYEAR27)) at ${BUNDLE_URL}`);
     const cap = state.isPro ? Infinity : FREE_CAPS.endpointsMax;
     const prefix = resolveOutputPath(args.output_prefix, `${safeName(spec.title, "api_spec")}`);
     const out = { ok: true, format: spec.format, title: spec.title, totalEndpoints: spec.endpoints.length, truncatedToFreeCap: !state.isPro && spec.endpoints.length > FREE_CAPS.endpointsMax, files: {} };
@@ -385,7 +385,7 @@ async function handleToolCall(name, args = {}) {
     if (fmt === "markdown") return okText(schemaToMarkdown(schema));
     if (fmt === "mermaid") return okText(schemaToMermaidEr(schema));
     const q = checkQuota("schema");
-    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.schema} SchemaSnap exports/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.schema} SchemaSnap exports/day) reached. Upgrade once ($14.90 one-time ($11.92 with code NEWYEAR27)) at ${BUNDLE_URL}`);
     const cap = state.isPro ? Infinity : FREE_CAPS.tablesMax;
     const prefix = resolveOutputPath(args.output_prefix, `${safeName(schema.title, "data_dictionary")}`);
     const out = {
@@ -423,7 +423,7 @@ async function handleToolCall(name, args = {}) {
     if (fmt === "markdown") return okText(typesToMarkdown(spec));
     if (fmt === "mermaid") return okText(typesToMermaidClass(spec));
     const q = checkQuota("types");
-    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.types} TypeSnap exports/day) reached. Upgrade once ($24.90) at ${BUNDLE_URL}`);
+    if (!q.allowed) return errText(`Daily free limit (${FREE_DAILY_LIMITS.types} TypeSnap exports/day) reached. Upgrade once ($14.90 one-time ($11.92 with code NEWYEAR27)) at ${BUNDLE_URL}`);
     const cap = state.isPro ? Infinity : FREE_CAPS.typesMax;
     const prefix = resolveOutputPath(args.output_prefix, `${safeName(spec.title, "types_spec")}`);
     const out = {
